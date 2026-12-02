@@ -1,10 +1,8 @@
-
 from django.contrib import admin
-from django.urls import path
-from .views import *
+from django.urls import path, include
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
-    path("", home),
-    path("about/", about_user),
+    path('admin/', admin.site.urls),
+    path('', include('massanger.urls')),
+    path('', include('accounts.urls')),
 ]
