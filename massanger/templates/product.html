@@ -154,7 +154,7 @@
                         <td>{{c.year}}</td>
                         <td>
                             <a href="#" class="edit-btn">Edit</a>
-                            <a href="#" class="delete-btn">Delete</a>
+                            <a href="{% url 'del_data' c.id %}" class="delete-btn">Delete</a>
                         </td>
                     </tr>
                     {% endfor %}

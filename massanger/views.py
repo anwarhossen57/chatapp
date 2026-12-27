@@ -29,3 +29,9 @@ def d_data(rep):
         return redirect("prod")
 
     return render(rep, 'cars.html')
+
+
+def del_data(rep, pk):
+    data=Cars.objects.get(id=pk)
+    data.delete()
+    return redirect("prod")
