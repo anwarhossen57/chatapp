@@ -31,6 +31,18 @@ def d_data(rep):
     return render(rep, 'cars.html')
 
 
+def p_update(rep,pk):
+    data=Cars.objects.get(id=pk)
+    if rep.method == "POST":
+        b=rep.POST.get('brand')
+        m=rep.POST.get('model')
+        y=rep.POST.get('year')
+        data = Cars(id=pk,brand=b,model=m,year=y)
+        data.save()
+        return redirect("prod")
+    return render(rep, 'cars_updated.html',{'d':data})
+
+
 def del_data(rep, pk):
     data=Cars.objects.get(id=pk)
     data.delete()

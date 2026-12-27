@@ -1,0 +1,143 @@
+
+{% extends 'master.html' %}
+
+{% block title %}Create Car{% endblock title %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f4f7fc;
+        font-family: Arial, sans-serif;
+    }
+
+    .car-container {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 0 20px;
+    }
+
+    .car-header {
+        margin-bottom: 30px;
+    }
+
+    .car-header h2 {
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+    .car-header p {
+        color: #64748b;
+    }
+
+    .car-card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        max-width: 650px;
+        margin: auto;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .form-control {
+        padding: 12px;
+        border-radius: 7px;
+    }
+
+    .save-btn {
+        background: #2563eb;
+        color: white;
+        padding: 11px 25px;
+        border: none;
+        border-radius: 7px;
+    }
+
+    .save-btn:hover {
+        background: #1d4ed8;
+    }
+
+    .cancel-btn {
+        background: #e2e8f0;
+        color: #334155;
+        padding: 11px 25px;
+        border-radius: 7px;
+        text-decoration: none;
+    }
+
+    .cancel-btn:hover {
+        background: #cbd5e1;
+        color: #1e293b;
+    }
+</style>
+
+<div class="car-container">
+
+    <!-- Header -->
+    <div class="car-header">
+        <h2>Create New Car</h2>
+        <p>Add a new car to your inventory</p>
+    </div>
+
+    <!-- Create Form -->
+    <div class="car-card">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-4">
+                <label class="form-label">Car Brand</label>
+
+                <input type="text"
+                       name="brand"
+                       class="form-control"
+                       placeholder="Enter car brand"
+                       value="{{d.brand}}"
+                       required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Car Model</label>
+
+                <input type="text"
+                       name="model"
+                       class="form-control"
+                       placeholder="Enter car model"
+                       value="{{d.model}}"
+                       required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Manufacturing Year</label>
+
+                <input type="number"
+                       name="year"
+                       class="form-control"
+                       placeholder="Enter manufacturing year"
+                       value="{{d.year}}"
+                       required>
+            </div>
+
+            <div class="d-flex justify-content-between">
+
+                <a href="#" class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="save-btn">
+                    Update Car
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock content %}

@@ -153,7 +153,7 @@
                         <td>{{c.model}}</td>
                         <td>{{c.year}}</td>
                         <td>
-                            <a href="#" class="edit-btn">Edit</a>
+                            <a href="{% url 'p_update' c.id %}" class="edit-btn">Edit</a>
                             <a href="{% url 'del_data' c.id %}" class="delete-btn">Delete</a>
                         </td>
                     </tr>
