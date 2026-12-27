@@ -1,6 +1,6 @@
-from django.urls import path
-from accounts.views import account
+# from django.urls import path
+# from accounts.views import account
 
-urlpatterns = [
-    path('accounts/', account),
-]
+# urlpatterns = [
+#     path('accounts/', account),
+# ]

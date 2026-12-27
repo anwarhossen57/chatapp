@@ -1,5 +1,5 @@
-from django.shortcuts import render
+# from django.shortcuts import render
 
-# Create your views here.
-def account(req):
-    return render(req,'account.html')
+# # Create your views here.
+# def account(req):
+#     return render(req,'account.html')

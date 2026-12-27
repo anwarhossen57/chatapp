@@ -1,0 +1,394 @@
+
+{% extends 'master.html' %}
+
+{% block title %}Features | ConvoHub{% endblock title %}
+
+{% block content %}
+
+<style>
+    .features-hero {
+        background: linear-gradient(135deg, #111927, #1d3760);
+        color: white;
+        text-align: center;
+        padding: 85px 20px;
+    }
+
+    .features-hero h1 {
+        font-size: 46px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .features-hero p {
+        max-width: 700px;
+        margin: auto;
+        color: #d6e1f2;
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .features-section {
+        padding: 75px 20px;
+        background: #f8faff;
+    }
+
+    .features-heading {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .features-heading h2 {
+        color: #111927;
+        font-size: 34px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .features-heading p {
+        color: #667085;
+        font-size: 16px;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 32px 25px;
+        border-radius: 15px;
+        height: 100%;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        transition: 0.3s ease;
+        border: 1px solid #edf0f5;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+    }
+
+    .feature-icon {
+        width: 58px;
+        height: 58px;
+        background: #e8f0ff;
+        color: #1d63ed;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        margin-bottom: 22px;
+    }
+
+    .feature-card h4 {
+        color: #111927;
+        font-weight: 700;
+        font-size: 19px;
+        margin-bottom: 13px;
+    }
+
+    .feature-card p {
+        color: #667085;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .features-cta {
+        background: #111927;
+        color: white;
+        text-align: center;
+        padding: 65px 20px;
+        border-radius: 18px;
+    }
+
+    .features-cta h2 {
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .features-cta p {
+        color: #cbd5e1;
+        margin-bottom: 25px;
+    }
+
+    .features-cta a {
+        display: inline-block;
+        background: #1d63ed;
+        color: white;
+        padding: 12px 28px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .features-cta a:hover {
+        background: #1552ce;
+    }
+
+    @media(max-width: 576px) {
+        .features-hero h1 {
+            font-size: 34px;
+        }
+
+        .features-heading h2 {
+            font-size: 27px;
+        }
+    }
+</style>
+
+<!-- HERO SECTION -->
+
+<section class="features-hero">
+    <div class="container">
+
+        <h1>ConvoHub Features</h1>
+
+        <p>
+            Discover powerful features designed to make your
+            communication easier, faster, and more enjoyable.
+            Stay connected with the people who matter most.
+        </p>
+
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+
+<section class="features-section">
+
+    <div class="container">
+
+        <div class="features-heading">
+
+            <h2>Everything You Need to Stay Connected</h2>
+
+            <p>
+                Explore the features that make ConvoHub a better
+                messaging experience.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- FEATURE 1 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-chat-dots-fill"></i>
+                    </div>
+
+                    <h4>Instant Messaging</h4>
+
+                    <p>
+                        Send and receive messages with your friends
+                        and family through a simple messaging interface.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FEATURE 2 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <h4>Group Chat</h4>
+
+                    <p>
+                        Communicate with multiple people in one place
+                        and enjoy conversations with your groups.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FEATURE 3 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-image-fill"></i>
+                    </div>
+
+                    <h4>Media Sharing</h4>
+
+                    <p>
+                        Share images, documents, and other important
+                        files with your contacts easily.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FEATURE 4 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-bell-fill"></i>
+                    </div>
+
+                    <h4>Notifications</h4>
+
+                    <p>
+                        Stay informed about new messages and important
+                        updates from your conversations.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FEATURE 5 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </div>
+
+                    <h4>Privacy & Security</h4>
+
+                    <p>
+                        Keep your account protected and communicate
+                        through a platform that values user privacy.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FEATURE 6 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-phone-fill"></i>
+                    </div>
+
+                    <h4>Responsive Design</h4>
+
+                    <p>
+                        Enjoy a clean and comfortable interface on
+                        desktops, tablets, and mobile devices.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FEATURE 7 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+
+                    <h4>User Profiles</h4>
+
+                    <p>
+                        Manage your personal profile and let others
+                        recognize you through your account information.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FEATURE 8 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-search"></i>
+                    </div>
+
+                    <h4>Easy Contact Search</h4>
+
+                    <p>
+                        Find people and quickly access the conversations
+                        you want to continue.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FEATURE 9 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+
+                    <h4>Chat History</h4>
+
+                    <p>
+                        Access your previous conversations and
+                        keep track of your important messages.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="features-cta">
+
+            <h2>Experience Better Communication</h2>
+
+            <p>
+                Discover a simple way to connect, communicate,
+                and share with ConvoHub.
+            </p>
+
+            <a href="#">
+                Get Started
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock content %}

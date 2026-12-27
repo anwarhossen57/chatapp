@@ -1,0 +1,210 @@
+
+<style>
+    .ch-navbar {
+        background: #111927;
+        padding: 14px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .ch-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #ffffff;
+        font-size: 21px;
+        font-weight: 700;
+    }
+
+    .ch-brand-icon {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: #ffffff;
+        color: #111927;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+    }
+
+    .ch-brand span span {
+        color: #1d63ed;
+    }
+
+    .ch-nav-links {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .ch-nav-link {
+        text-decoration: none;
+        color: #9ca3af;
+        font-size: 14px;
+        font-weight: 500;
+        padding-bottom: 6px;
+        transition: 0.2s ease;
+    }
+
+    .ch-nav-link:hover {
+        color: #ffffff;
+    }
+
+    .ch-nav-link.active {
+        color: #ffffff;
+        border-bottom: 2px solid #1d63ed;
+    }
+
+    .ch-auth-buttons {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .ch-login-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 15px;
+        border: 1px solid #374151;
+        border-radius: 7px;
+        transition: 0.2s;
+    }
+
+    .ch-login-btn:hover {
+        background: #263449;
+        color: #ffffff;
+    }
+
+    .ch-signup-btn {
+        text-decoration: none;
+        color: #ffffff;
+        background: #1d63ed;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 9px 17px;
+        border-radius: 7px;
+        transition: 0.2s;
+    }
+
+    .ch-signup-btn:hover {
+        background: #075ac0;
+        color: #ffffff;
+    }
+
+    @media(max-width: 768px) {
+        .ch-navbar {
+            padding: 15px 18px;
+            justify-content: center;
+        }
+
+        .ch-nav-links {
+            justify-content: center;
+            gap: 18px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .ch-auth-buttons {
+            justify-content: center;
+            width: 100%;
+        }
+    }
+
+    @media(max-width: 400px) {
+        .ch-nav-links {
+            gap: 12px;
+        }
+
+        .ch-nav-link {
+            font-size: 12px;
+        }
+    }
+</style>
+
+<nav class="ch-navbar">
+
+    <!-- BRAND LOGO -->
+
+    <a href="{% url 'home' %}" class="ch-brand">
+        <span class="ch-brand-icon">
+            <i class="bi bi-chat-dots-fill"></i>
+        </span>
+
+        <span>
+            Convo<span>Hub</span>
+        </span>
+    </a>
+
+    <!-- NAVIGATION LINKS -->
+
+    <ul class="ch-nav-links">
+
+        <li>
+            <a href="{% url 'home' %}"
+               class="ch-nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                <i class="bi bi-house-door"></i>
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'about' %}"
+               class="ch-nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+                <i class="bi bi-info-circle"></i>
+                About
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'features' %}" class="ch-nav-link">
+                <i class="bi bi-grid"></i>
+                Features
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'services' %}" class="ch-nav-link">
+                <i class="bi bi-gear"></i>
+                Services
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'contact' %}" class="ch-nav-link">
+                <i class="bi bi-envelope"></i>
+                Contact
+            </a>
+        </li>
+
+    </ul>
+
+    <!-- LOGIN AND SIGNUP -->
+
+    <div class="ch-auth-buttons">
+
+        <a href="#" class="ch-login-btn">
+            <i class="bi bi-box-arrow-in-right"></i>
+            Login
+        </a>
+
+        <a href="#" class="ch-signup-btn">
+            <i class="bi bi-person-plus-fill"></i>
+            Sign Up
+        </a>
+
+    </div>
+
+</nav>

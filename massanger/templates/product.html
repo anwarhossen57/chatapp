@@ -1,0 +1,173 @@
+
+{% extends 'master.html' %}
+
+{% block title %}Car Management{% endblock title %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f4f7fc;
+        font-family: Arial, sans-serif;
+    }
+
+    .car-container {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 0 20px;
+    }
+
+    .car-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .car-header h2 {
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+    .car-header p {
+        color: #64748b;
+    }
+
+    .add-btn {
+        background: #2563eb;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 7px;
+        text-decoration: none;
+    }
+
+    .add-btn:hover {
+        background: #1d4ed8;
+        color: white;
+    }
+
+    .car-card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    }
+
+    .table thead {
+        background: #eff4fa;
+    }
+
+    .table th {
+        color: #475569;
+        padding: 17px;
+    }
+
+    .table td {
+        padding: 17px;
+        vertical-align: middle;
+    }
+
+    .edit-btn {
+        background: #dbeafe;
+        color: #2563eb;
+        border: none;
+        padding: 7px 15px;
+        border-radius: 5px;
+        text-decoration: none;
+    }
+
+    .delete-btn {
+        background: #fee2e2;
+        color: #dc2626;
+        border: none;
+        padding: 7px 15px;
+        border-radius: 5px;
+        text-decoration: none;
+    }
+
+    .edit-btn:hover {
+        background: #2563eb;
+        color: white;
+    }
+
+    .delete-btn:hover {
+        background: #dc2626;
+        color: white;
+    }
+
+    @media(max-width: 768px) {
+        .car-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+    }
+</style>
+
+<div class="car-container">
+
+    <!-- Header -->
+    <div class="car-header">
+        <div>
+            <h2>Car Management</h2>
+            <p>Manage your car information</p>
+        </div>
+
+        <a href="#" class="add-btn">
+            + Add New Car
+        </a>
+    </div>
+
+    <!-- Car Table -->
+    <div class="car-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold">Car List</h4>
+
+            <input type="text"
+                   class="form-control"
+                   placeholder="Search cars..."
+                   style="max-width: 250px;">
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Brand</th>
+                        <th>Model</th>
+                        <th>Year</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for c in  d %}
+
+                    <tr>
+                        <td>{{c.id}}</td>
+                        <td>{{c.brand}}</td>
+                        <td>{{c.model}}</td>
+                        <td>{{c.year}}</td>
+                        <td>
+                            <a href="#" class="edit-btn">Edit</a>
+                            <a href="#" class="delete-btn">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

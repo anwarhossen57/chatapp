@@ -1,595 +1,637 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chat App</title>
+{% extends 'master.html' %}
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+{% block title %}Home | ConvoHub{% endblock title %}
 
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+{% block content %}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+<style>
+    body {
+        background: #f5f8ff;
+        font-family: Arial, sans-serif;
+    }
+
+    .ch-wrap {
+        max-width: 1140px;
+        margin: auto;
+        padding: 0 20px;
+    }
+
+    /* HERO SECTION */
+
+    .hero-section {
+        background: linear-gradient(110deg, #f0f6ff, #e8f1ff);
+        padding: 55px 0;
+        overflow: hidden;
+    }
+
+    .hero-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 35px;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        background: #dceaff;
+        color: #0875f9;
+        padding: 9px 18px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .hero-title {
+        font-size: clamp(35px, 5vw, 52px);
+        font-weight: 800;
+        color: #17243b;
+        line-height: 1.15;
+    }
+
+    .hero-title span {
+        color: #0875f9;
+    }
+
+    .hero-description {
+        color: #45617f;
+        font-size: 18px;
+        line-height: 1.8;
+        margin-top: 18px;
+    }
+
+    .hero-btn {
+        display: inline-block;
+        padding: 13px 25px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 12px;
+        margin-right: 8px;
+        transition: .3s;
+    }
+
+    .btn-start {
+        background: #0875f9;
+        color: white;
+    }
+
+    .btn-start:hover {
+        background: #075ac0;
+        color: white;
+    }
+
+    .btn-login {
+        color: #17243b;
+        border: 1px solid #9ca3af;
+        background: white;
+    }
+
+    .btn-login:hover {
+        background: #edf4ff;
+    }
+
+    /* HERO CHAT VISUAL */
+
+    .hero-visual {
+        position: relative;
+        height: 370px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .phone {
+        position: absolute;
+        z-index: 2;
+        width: 205px;
+        height: 335px;
+        background: #17243b;
+        border: 6px solid #17243b;
+        border-radius: 32px;
+        padding: 7px;
+        box-shadow: 0 15px 35px rgba(0,0,0,.2);
+    }
+
+    .phone-screen {
+        height: 100%;
+        background: white;
+        border-radius: 23px;
+        overflow: hidden;
+    }
+
+    .phone-header {
+        background: #17243b;
+        color: white;
+        padding: 17px 10px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .chat-user {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 7px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .chat-user img {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .chat-user strong {
+        font-size: 11px;
+        color: #17243b;
+    }
+
+    .chat-user small {
+        display: block;
+        font-size: 9px;
+        color: #777;
+    }
+
+    .person {
+        position: absolute;
+        width: 105px;
+        height: 125px;
+        object-fit: cover;
+        border-radius: 55px 55px 20px 20px;
+        border: 4px solid white;
+        box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    }
+
+    .person-left {
+        left: 0;
+        bottom: 12px;
+    }
+
+    .person-right {
+        right: 0;
+        bottom: 12px;
+    }
+
+    .floating-icon {
+        position: absolute;
+        width: 52px;
+        height: 52px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,.12);
+    }
+
+    .float-one {
+        top: 5px;
+        left: 15%;
+        color: #25c568;
+    }
+
+    .float-two {
+        top: 30px;
+        right: 10%;
+        color: #0875f9;
+    }
+
+    /* SECTION TITLE */
+
+    .section-title {
+        color: #17243b;
+        font-size: 32px;
+        font-weight: 800;
+    }
+
+    .section-description {
+        color: #64748b;
+        font-size: 15px;
+    }
+
+    /* FEATURES */
+
+    .feature-card {
+        height: 100%;
+        padding: 25px;
+        border: 1px solid #e4edff;
+        border-radius: 14px;
+        transition: .3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 25px rgba(0,0,0,.08);
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 27px;
+        color: white;
+        margin-bottom: 17px;
+    }
+
+    .icon-blue {
+        background: #0875f9;
+    }
+
+    .icon-green {
+        background: #24b77b;
+    }
+
+    .icon-purple {
+        background: #803be5;
+    }
+
+    /* HOW IT WORKS */
+
+    .how-section {
+        background: #edf4ff;
+        padding: 60px 0;
+    }
+
+    .step-number {
+        width: 48px;
+        height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #dceaff;
+        color: #0875f9;
+        font-size: 19px;
+        font-weight: bold;
+    }
+
+    .step-icon {
+        width: 68px;
+        height: 68px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #dceaff;
+        color: #0875f9;
+        font-size: 28px;
+        margin-left: 10px;
+    }
+
+    /* CTA */
+
+    .cta-section {
+        background: linear-gradient(110deg, #0875f9, #8035e8);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+    }
+
+    .cta-icon {
+        font-size: 60px;
+    }
+
+    .cta-btn {
+        display: inline-block;
+        text-decoration: none;
+        color: #0875f9;
+        background: white;
+        padding: 13px 22px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        transition: .3s;
+    }
+
+    .cta-btn:hover {
+        background: #edf4ff;
+        color: #075ac0;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 860px) {
+        .hero-row {
+            grid-template-columns: 1fr;
         }
 
-        body {
-            background: #f1f5f9;
-            font-family: Arial, sans-serif;
-            height: 100vh;
-            overflow: hidden;
+        .hero-section {
+            text-align: center;
         }
 
-        .chat-container {
-            height: 100vh;
-            padding: 15px;
+        .hero-visual {
+            margin-top: 25px;
+        }
+    }
+
+    @media(max-width: 767px) {
+        .hero-visual {
+            height: 350px;
         }
 
-        .chat-box {
-            height: 100%;
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        .person {
+            width: 75px;
+            height: 100px;
         }
 
-        /* Sidebar */
-
-        .sidebar {
-            height: 100%;
-            border-right: 1px solid #e5e7eb;
-            background: #fff;
+        .phone {
+            width: 190px;
+            height: 315px;
         }
 
-        .sidebar-header {
-            padding: 20px;
-            border-bottom: 1px solid #eee;
+        .section-title {
+            font-size: 27px;
         }
 
-        .app-logo {
-            color: #4f46e5;
-            font-weight: bold;
-            font-size: 23px;
+        .cta-section {
+            text-align: center;
+        }
+    }
+
+    @media(max-width: 400px) {
+        .person {
+            display: none;
         }
 
-        .search-box {
-            margin-top: 20px;
-            background: #f3f4f6;
-            border-radius: 10px;
-            padding: 10px 15px;
+        .hero-title {
+            font-size: 34px;
         }
 
-        .search-box input {
-            border: none;
-            outline: none;
-            background: transparent;
-            width: 100%;
+        .hero-description {
+            font-size: 15px;
         }
 
-        .chat-list {
-            overflow-y: auto;
-            height: calc(100% - 150px);
+        .hero-btn {
+            padding: 11px 16px;
+            margin-right: 3px;
         }
+    }
+</style>
 
-        .chat-item {
-            display: flex;
-            align-items: center;
-            padding: 15px;
-            cursor: pointer;
-            transition: 0.2s;
-            border-bottom: 1px solid #f5f5f5;
-        }
+<!-- HERO SECTION -->
 
-        .chat-item:hover,
-        .chat-item.active {
-            background: #eef2ff;
-        }
+<section class="hero-section">
+    <div class="ch-wrap">
+        <div class="hero-row">
 
-        .avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
+            <div>
+                <span class="hero-badge">
+                    <i class="bi bi-chat-dots-fill"></i>
+                    Stay Connected
+                </span>
 
-        .chat-info {
-            flex: 1;
-            min-width: 0;
-            margin-left: 12px;
-        }
+                <h1 class="hero-title">
+                    Welcome to <span>ConvoHub</span>
+                </h1>
 
-        .chat-info h6 {
-            margin-bottom: 5px;
-            font-weight: 600;
-        }
+                <p class="hero-description">
+                    Connect with your friends and family anytime,
+                    anywhere. Enjoy fast, simple and secure messaging.
+                </p>
 
-        .chat-info p {
-            margin: 0;
-            font-size: 13px;
-            color: #6b7280;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+                <div class="mt-3">
+                    <a href="#" class="hero-btn btn-start">
+                        <i class="bi bi-person-plus-fill"></i>
+                        Get Started
+                    </a>
 
-        .chat-time {
-            font-size: 11px;
-            color: #9ca3af;
-        }
-
-        /* Chat area */
-
-        .chat-area {
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .chat-header {
-            padding: 15px 20px;
-            border-bottom: 1px solid #eee;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .user-status {
-            font-size: 13px;
-            color: #22c55e;
-        }
-
-        .chat-header-icons i {
-            font-size: 19px;
-            margin-left: 20px;
-            cursor: pointer;
-            color: #6b7280;
-        }
-
-        /* Messages */
-
-        .messages {
-            flex: 1;
-            padding: 25px;
-            overflow-y: auto;
-            background: #f8fafc;
-        }
-
-        .message {
-            margin-bottom: 20px;
-            display: flex;
-        }
-
-        .message.received {
-            justify-content: flex-start;
-        }
-
-        .message.sent {
-            justify-content: flex-end;
-        }
-
-        .message-content {
-            max-width: 70%;
-            padding: 12px 16px;
-            border-radius: 15px;
-            font-size: 14px;
-        }
-
-        .received .message-content {
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-bottom-left-radius: 3px;
-        }
-
-        .sent .message-content {
-            background: #4f46e5;
-            color: white;
-            border-bottom-right-radius: 3px;
-        }
-
-        .message-time {
-            display: block;
-            font-size: 10px;
-            margin-top: 6px;
-            opacity: 0.7;
-            text-align: right;
-        }
-
-        /* Input */
-
-        .chat-input-area {
-            padding: 15px 20px;
-            border-top: 1px solid #eee;
-            background: white;
-        }
-
-        .chat-input {
-            display: flex;
-            align-items: center;
-            background: #f3f4f6;
-            border-radius: 12px;
-            padding: 8px 12px;
-        }
-
-        .chat-input input {
-            flex: 1;
-            border: none;
-            outline: none;
-            background: transparent;
-            padding: 8px;
-        }
-
-        .chat-input i {
-            font-size: 20px;
-            color: #6b7280;
-            cursor: pointer;
-            margin: 0 8px;
-        }
-
-        .send-btn {
-            background: #4f46e5;
-            color: white !important;
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-        }
-
-        .send-btn:hover {
-            background: #4338ca;
-        }
-
-        /* Responsive */
-
-        @media (max-width: 767px) {
-            .chat-container {
-                padding: 0;
-            }
-
-            .chat-box {
-                border-radius: 0;
-            }
-
-            .sidebar {
-                height: 100%;
-            }
-
-            .chat-area {
-                height: 100%;
-            }
-
-            .messages {
-                padding: 15px;
-            }
-
-            .message-content {
-                max-width: 85%;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="container-fluid chat-container">
-    <div class="row chat-box">
-
-        <!-- Sidebar -->
-        <div class="col-md-4 col-lg-3 sidebar">
-
-            <div class="sidebar-header">
-
-                <div class="d-flex justify-content-between align-items-center">
-                    <h4 class="app-logo">
-                        <i class="bi bi-chat-dots-fill"></i> ChatApp
-                    </h4>
-
-                    <button class="btn btn-light">
-                        <i class="bi bi-pencil-square"></i>
-                    </button>
+                    <a href="#" class="hero-btn btn-login">
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        Login
+                    </a>
                 </div>
-
-                <!-- Search -->
-                <div class="search-box d-flex align-items-center">
-                    <i class="bi bi-search me-2 text-secondary"></i>
-                    <input type="text" id="searchInput" placeholder="Search conversations...">
-                </div>
-
             </div>
 
-            <!-- Conversation List -->
-            <div class="chat-list" id="chatList">
+            <!-- RIGHT CHAT VISUAL -->
 
-                <div class="chat-item active"
-                     onclick="openChat('John Doe', 'Online', 'JD')">
+            <div class="hero-visual">
 
-                    <img src="https://i.pravatar.cc/150?img=12" class="avatar">
-
-                    <div class="chat-info">
-                        <h6>John Doe</h6>
-                        <p>Hey! How are you?</p>
-                    </div>
-
-                    <div class="chat-time">10:30 AM</div>
+                <div class="floating-icon float-one">
+                    <i class="bi bi-whatsapp"></i>
                 </div>
 
-                <div class="chat-item"
-                     onclick="openChat('Sarah Wilson', 'Online', 'SW')">
-
-                    <img src="https://i.pravatar.cc/150?img=47" class="avatar">
-
-                    <div class="chat-info">
-                        <h6>Sarah Wilson</h6>
-                        <p>See you tomorrow!</p>
-                    </div>
-
-                    <div class="chat-time">9:45 AM</div>
+                <div class="floating-icon float-two">
+                    <i class="bi bi-telegram"></i>
                 </div>
 
-                <div class="chat-item"
-                     onclick="openChat('Mike Johnson', 'Offline', 'MJ')">
+                <img
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300"
+                    class="person person-left"
+                    alt="Chat user">
 
-                    <img src="https://i.pravatar.cc/150?img=33" class="avatar">
+                <div class="phone">
+                    <div class="phone-screen">
 
-                    <div class="chat-info">
-                        <h6>Mike Johnson</h6>
-                        <p>Thanks for your help.</p>
+                        <div class="phone-header">
+                            <i class="bi bi-arrow-left"></i>
+                            &nbsp; ConvoHub
+                            <i class="bi bi-three-dots-vertical float-end"></i>
+                        </div>
+
+                        <div class="chat-user">
+                            <img src="https://i.pravatar.cc/100?img=47" alt="Sarah">
+                            <div>
+                                <strong>Sarah</strong>
+                                <small>Hey! How are you?</small>
+                            </div>
+                        </div>
+
+                        <div class="chat-user">
+                            <img src="https://i.pravatar.cc/100?img=12" alt="John">
+                            <div>
+                                <strong>John</strong>
+                                <small>Let's meet tomorrow!</small>
+                            </div>
+                        </div>
+
+                        <div class="chat-user">
+                            <img src="https://i.pravatar.cc/100?img=44" alt="Family">
+                            <div>
+                                <strong>Family</strong>
+                                <small>Good morning ☀️</small>
+                            </div>
+                        </div>
+
+                        <div class="chat-user">
+                            <img src="https://i.pravatar.cc/100?img=32" alt="Friends">
+                            <div>
+                                <strong>Friends Group</strong>
+                                <small>See you soon!</small>
+                            </div>
+                        </div>
+
+                        <div class="chat-user">
+                            <img src="https://i.pravatar.cc/100?img=49" alt="Alex">
+                            <div>
+                                <strong>Alex</strong>
+                                <small>That's awesome!</small>
+                            </div>
+                        </div>
+
                     </div>
-
-                    <div class="chat-time">Yesterday</div>
                 </div>
 
-                <div class="chat-item"
-                     onclick="openChat('Emma Watson', 'Online', 'EW')">
-
-                    <img src="https://i.pravatar.cc/150?img=44" class="avatar">
-
-                    <div class="chat-info">
-                        <h6>Emma Watson</h6>
-                        <p>That's awesome!</p>
-                    </div>
-
-                    <div class="chat-time">Yesterday</div>
-                </div>
-
-                <div class="chat-item"
-                     onclick="openChat('David Miller', 'Offline', 'DM')">
-
-                    <img src="https://i.pravatar.cc/150?img=15" class="avatar">
-
-                    <div class="chat-info">
-                        <h6>David Miller</h6>
-                        <p>Good morning!</p>
-                    </div>
-
-                    <div class="chat-time">Mon</div>
-                </div>
+                <img
+                    src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300"
+                    class="person person-right"
+                    alt="Chat user">
 
             </div>
         </div>
+    </div>
+</section>
 
-        <!-- Main Chat Area -->
-        <div class="col-md-8 col-lg-9 chat-area">
+<!-- WHY CHOOSE SECTION -->
 
-            <!-- Chat Header -->
-            <div class="chat-header">
+<section style="background:#ffffff;padding:60px 0;" id="why-section">
+    <div class="ch-wrap">
 
-                <div class="d-flex align-items-center">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Why Choose ConvoHub?</h2>
+            <p class="section-description">
+                Everything you need for a better chatting experience.
+            </p>
+        </div>
 
-                    <img src="https://i.pravatar.cc/150?img=12"
-                         class="avatar me-3"
-                         id="headerAvatar">
+        <div class="row g-4">
 
-                    <div>
-                        <h6 class="mb-1" id="headerName">John Doe</h6>
-                        <div class="user-status" id="headerStatus">
-                            <i class="bi bi-circle-fill" style="font-size: 8px;"></i>
-                            Online
-                        </div>
+            <div class="col-md-4">
+                <div class="feature-card" style="background:#f5f9ff;">
+                    <div class="feature-icon icon-blue">
+                        <i class="bi bi-chat-dots-fill"></i>
                     </div>
-
+                    <h5 class="fw-bold">Instant Messaging</h5>
+                    <p class="text-secondary mb-0">
+                        Send and receive messages instantly
+                        and stay connected with your friends.
+                    </p>
                 </div>
-
-                <div class="chat-header-icons">
-                    <i class="bi bi-telephone"></i>
-                    <i class="bi bi-camera-video"></i>
-                    <i class="bi bi-three-dots-vertical"></i>
-                </div>
-
             </div>
 
-            <!-- Message Area -->
-            <div class="messages" id="messages">
+            <div class="col-md-4">
+                <div class="feature-card" style="background:#f2fbf7;">
+                    <div class="feature-icon icon-green">
+                        <i class="bi bi-shield-fill-check"></i>
+                    </div>
+                    <h5 class="fw-bold">Secure Chat</h5>
+                    <p class="text-secondary mb-0">
+                        Enjoy a safe chatting experience
+                        with privacy-focused communication.
+                    </p>
+                </div>
+            </div>
 
-                <div class="text-center mb-4">
-                    <span class="badge bg-light text-secondary">
-                        Today
+            <div class="col-md-4">
+                <div class="feature-card" style="background:#f8f6fe;">
+                    <div class="feature-icon icon-purple">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h5 class="fw-bold">Connect Friends</h5>
+                    <p class="text-secondary mb-0">
+                        Find your friends and build
+                        meaningful connections easily.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS SECTION -->
+
+<section class="how-section" id="how-section">
+    <div class="ch-wrap">
+
+        <div class="text-center mb-5">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-description">
+                Start chatting in just three simple steps.
+            </p>
+        </div>
+
+        <div class="row g-4 text-center">
+
+            <div class="col-md-4">
+                <div class="mb-3">
+                    <span class="step-number">01</span>
+                    <span class="step-icon">
+                        <i class="bi bi-person-plus-fill"></i>
                     </span>
                 </div>
+                <h5 class="fw-bold">Create Account</h5>
+                <p class="text-secondary">
+                    Register your account with your basic information.
+                </p>
+            </div>
 
-                <div class="message received">
-                    <div class="message-content">
-                        Hey! How are you?
-                        <span class="message-time">10:25 AM</span>
-                    </div>
+            <div class="col-md-4">
+                <div class="mb-3">
+                    <span class="step-number">02</span>
+                    <span class="step-icon" style="background:#eee5ff;color:#803be5;">
+                        <i class="bi bi-people-fill"></i>
+                    </span>
+                </div>
+                <h5 class="fw-bold">Find Friends</h5>
+                <p class="text-secondary">
+                    Search for friends and start a conversation.
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <div class="mb-3">
+                    <span class="step-number" style="background:#d1fae5;color:#059669;">
+                        03
+                    </span>
+                    <span class="step-icon" style="background:#c9f1de;color:#059669;">
+                        <i class="bi bi-chat-square-dots-fill"></i>
+                    </span>
+                </div>
+                <h5 class="fw-bold">Start Chatting</h5>
+                <p class="text-secondary">
+                    Send messages and enjoy real-time communication.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- CTA BANNER -->
+
+        <div class="cta-section mt-5" id="cta-box">
+            <div class="row align-items-center">
+
+                <div class="col-md-3 text-center">
+                    <i class="bi bi-chat-heart-fill cta-icon"></i>
                 </div>
 
-                <div class="message sent">
-                    <div class="message-content">
-                        I'm doing great! What about you?
-                        <span class="message-time">10:26 AM</span>
-                    </div>
+                <div class="col-md-6">
+                    <h4 class="fw-bold">
+                        Start Your Conversation Today!
+                    </h4>
+                    <p class="mb-0">
+                        Join ConvoHub and stay connected with
+                        the people who matter most.
+                    </p>
                 </div>
 
-                <div class="message received">
-                    <div class="message-content">
-                        I'm good too. Are you working on your project?
-                        <span class="message-time">10:27 AM</span>
-                    </div>
-                </div>
-
-                <div class="message sent">
-                    <div class="message-content">
-                        Yes, I'm building a chat application using Django.
-                        <span class="message-time">10:28 AM</span>
-                    </div>
-                </div>
-
-                <div class="message received">
-                    <div class="message-content">
-                        That's awesome! Keep going 🔥
-                        <span class="message-time">10:30 AM</span>
-                    </div>
+                <div class="col-md-3 text-center mt-3 mt-md-0">
+                    <a href="#" class="cta-btn">
+                        <i class="bi bi-person-plus-fill"></i>
+                        Create Free Account
+                    </a>
                 </div>
 
             </div>
-
-            <!-- Message Input -->
-            <div class="chat-input-area">
-
-                <form id="messageForm">
-
-                    <div class="chat-input">
-
-                        <i class="bi bi-emoji-smile"></i>
-
-                        <input type="text"
-                               id="messageInput"
-                               placeholder="Type a message..."
-                               autocomplete="off">
-
-                        <i class="bi bi-paperclip"></i>
-
-                        <button type="submit" class="send-btn">
-                            <i class="bi bi-send-fill"></i>
-                        </button>
-
-                    </div>
-
-                </form>
-
-            </div>
-
         </div>
 
     </div>
-</div>
+</section>
 
-<!-- JavaScript -->
-<script>
-
-    // Send Message
-    const messageForm = document.getElementById("messageForm");
-    const messageInput = document.getElementById("messageInput");
-    const messages = document.getElementById("messages");
-
-    messageForm.addEventListener("submit", function(event) {
-
-        event.preventDefault();
-
-        const messageText = messageInput.value.trim();
-
-        if (messageText === "") {
-            return;
-        }
-
-        const currentTime = new Date().toLocaleTimeString([], {
-            hour: '2-digit',
-            minute: '2-digit'
-        });
-
-        const messageDiv = document.createElement("div");
-        messageDiv.className = "message sent";
-
-        messageDiv.innerHTML = `
-            <div class="message-content">
-                ${escapeHTML(messageText)}
-                <span class="message-time">${currentTime}</span>
-            </div>
-        `;
-
-        messages.appendChild(messageDiv);
-
-        messageInput.value = "";
-
-        messages.scrollTop = messages.scrollHeight;
-
-    });
-
-    // Prevent HTML injection
-    function escapeHTML(text) {
-        const div = document.createElement("div");
-        div.textContent = text;
-        return div.innerHTML;
-    }
-
-    // Search Chat
-    const searchInput = document.getElementById("searchInput");
-    const chatItems = document.querySelectorAll(".chat-item");
-
-    searchInput.addEventListener("input", function() {
-
-        const searchText = searchInput.value.toLowerCase();
-
-        chatItems.forEach(function(item) {
-
-            const name = item.querySelector("h6").textContent.toLowerCase();
-
-            if (name.includes(searchText)) {
-                item.style.display = "flex";
-            } else {
-                item.style.display = "none";
-            }
-
-        });
-
-    });
-
-    // Change Chat
-    function openChat(name, status, initials) {
-
-        document.getElementById("headerName").textContent = name;
-        document.getElementById("headerStatus").innerHTML =
-            '<i class="bi bi-circle-fill" style="font-size: 8px;"></i> ' + status;
-
-        document.querySelectorAll(".chat-item").forEach(function(item) {
-            item.classList.remove("active");
-        });
-
-        event.currentTarget.classList.add("active");
-
-        const avatar = event.currentTarget.querySelector(".avatar").src;
-
-        document.getElementById("headerAvatar").src = avatar;
-
-        // Demo message change
-        messages.innerHTML = `
-            <div class="text-center mb-4">
-                <span class="badge bg-light text-secondary">Today</span>
-            </div>
-
-            <div class="message received">
-                <div class="message-content">
-                    Hello ${escapeHTML(name)}!
-                    <span class="message-time">10:25 AM</span>
-                </div>
-            </div>
-
-            <div class="message sent">
-                <div class="message-content">
-                    Hi! How are you?
-                    <span class="message-time">10:26 AM</span>
-                </div>
-            </div>
-        `;
-    }
-
-</script>
-
-</body>
-</html>
+{% endblock content %}

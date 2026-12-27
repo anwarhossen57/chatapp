@@ -1,0 +1,339 @@
+
+<!-- ================= FOOTER START ================= -->
+
+<style>
+    .ch-footer {
+        background: #111927;
+        color: #ffffff;
+        padding: 55px 0 0;
+    }
+
+    .ch-footer-container {
+        max-width: 1140px;
+        margin: auto;
+        padding: 0 20px;
+    }
+
+    .ch-footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #ffffff;
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .ch-footer-brand span span {
+        color: #1d63ed;
+    }
+
+    .ch-footer-icon {
+        width: 38px;
+        height: 38px;
+        background: #ffffff;
+        color: #111927;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .ch-footer-description {
+        color: #9ca3af;
+        font-size: 14px;
+        line-height: 1.8;
+        max-width: 300px;
+    }
+
+    .ch-footer-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #ffffff;
+    }
+
+    .ch-footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .ch-footer-links li {
+        margin-bottom: 12px;
+    }
+
+    .ch-footer-links a {
+        text-decoration: none;
+        color: #9ca3af;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+    .ch-footer-links a:hover {
+        color: #1d63ed;
+        padding-left: 5px;
+    }
+
+    .ch-contact-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        color: #9ca3af;
+        font-size: 14px;
+    }
+
+    .ch-contact-item i {
+        color: #1d63ed;
+        font-size: 17px;
+    }
+
+    .ch-social-links {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .ch-social-links a {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #263449;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .ch-social-links a:hover {
+        background: #1d63ed;
+        transform: translateY(-4px);
+    }
+
+    .ch-footer-bottom {
+        border-top: 1px solid #263449;
+        margin-top: 45px;
+        padding: 20px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .ch-footer-bottom p {
+        margin: 0;
+        color: #9ca3af;
+        font-size: 13px;
+    }
+
+    .ch-footer-bottom a {
+        color: #9ca3af;
+        text-decoration: none;
+        font-size: 13px;
+        margin-left: 15px;
+    }
+
+    .ch-footer-bottom a:hover {
+        color: #ffffff;
+    }
+
+    @media(max-width: 767px) {
+        .ch-footer {
+            padding-top: 40px;
+        }
+
+        .ch-footer-bottom {
+            justify-content: center;
+            text-align: center;
+        }
+    }
+</style>
+
+<footer class="ch-footer">
+
+    <div class="ch-footer-container">
+
+        <div class="row g-4">
+
+            <!-- COLUMN 1: BRAND -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <a href="{% url 'home' %}" class="ch-footer-brand">
+
+                    <span class="ch-footer-icon">
+                        <i class="bi bi-chat-dots-fill"></i>
+                    </span>
+
+                    <span>
+                        Convo<span>Hub</span>
+                    </span>
+
+                </a>
+
+                <p class="ch-footer-description">
+                    Connect with your friends and family anytime,
+                    anywhere. Enjoy fast, simple and secure messaging
+                    with ConvoHub.
+                </p>
+
+                <div class="ch-social-links">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+
+                    <a href="#" aria-label="GitHub">
+                        <i class="bi bi-github"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- COLUMN 2: QUICK LINKS -->
+
+            <div class="col-lg-2 col-md-6">
+
+                <h5 class="ch-footer-title">
+                    Quick Links
+                </h5>
+
+                <ul class="ch-footer-links">
+
+                    <li>
+                        <a href="{% url 'home' %}">
+                            <i class="bi bi-chevron-right"></i>
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'about' %}">
+                            <i class="bi bi-chevron-right"></i>
+                            About Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'home' %}#why-section">
+                            <i class="bi bi-chevron-right"></i>
+                            Features
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'home' %}#how-section">
+                            <i class="bi bi-chevron-right"></i>
+                            Services
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- COLUMN 3: USEFUL LINKS -->
+
+            <div class="col-lg-2 col-md-6">
+
+                <h5 class="ch-footer-title">
+                    Useful Links
+                </h5>
+
+                <ul class="ch-footer-links">
+
+                    <li>
+                        <a href="#">
+                            <i class="bi bi-chevron-right"></i>
+                            Login
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="bi bi-chevron-right"></i>
+                            Sign Up
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'home' %}#cta-box">
+                            <i class="bi bi-chevron-right"></i>
+                            Get Started
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- COLUMN 4: CONTACT -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <h5 class="ch-footer-title">
+                    Contact Us
+                </h5>
+
+                <div class="ch-contact-item">
+                    <i class="bi bi-envelope-fill"></i>
+                    <span>support@convohub.com</span>
+                </div>
+
+                <div class="ch-contact-item">
+                    <i class="bi bi-telephone-fill"></i>
+                    <span>+880 1XXXXXXXXX</span>
+                </div>
+
+                <div class="ch-contact-item">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    <span>Dhaka, Bangladesh</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- COPYRIGHT SECTION -->
+
+        <div class="ch-footer-bottom">
+
+            <p>
+                &copy; 2026 ConvoHub. All Rights Reserved.
+            </p>
+
+            <div>
+
+                <a href="{% url 'home' %}">
+                    Home
+                </a>
+
+                <a href="{% url 'about' %}">
+                    About
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- ================= FOOTER END ================= -->

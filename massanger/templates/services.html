@@ -1,0 +1,444 @@
+
+{% extends 'master.html' %}
+
+{% block title %}Our Services | ConvoHub{% endblock title %}
+
+{% block content %}
+
+<style>
+    .services-hero {
+        background: linear-gradient(135deg, #111927, #1d3760);
+        color: white;
+        text-align: center;
+        padding: 85px 20px;
+    }
+
+    .services-hero h1 {
+        font-size: 46px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .services-hero p {
+        max-width: 700px;
+        margin: auto;
+        color: #d6e1f2;
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .services-section {
+        padding: 75px 20px;
+        background: #f8faff;
+    }
+
+    .services-heading {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .services-heading h2 {
+        color: #111927;
+        font-size: 34px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .services-heading p {
+        color: #667085;
+        font-size: 16px;
+    }
+
+    .service-card {
+        background: white;
+        padding: 32px 25px;
+        border-radius: 15px;
+        height: 100%;
+        border: 1px solid #edf0f5;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        transition: 0.3s ease;
+    }
+
+    .service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+    }
+
+    .service-icon {
+        width: 60px;
+        height: 60px;
+        background: #e8f0ff;
+        color: #1d63ed;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+        margin-bottom: 22px;
+    }
+
+    .service-card h4 {
+        color: #111927;
+        font-weight: 700;
+        font-size: 19px;
+        margin-bottom: 13px;
+    }
+
+    .service-card p {
+        color: #667085;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .service-process {
+        padding: 75px 20px;
+        background: white;
+    }
+
+    .process-card {
+        text-align: center;
+        padding: 25px;
+    }
+
+    .process-number {
+        width: 55px;
+        height: 55px;
+        background: #1d63ed;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-size: 21px;
+        font-weight: 700;
+        margin: 0 auto 20px;
+    }
+
+    .process-card h5 {
+        color: #111927;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .process-card p {
+        color: #667085;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .services-cta {
+        background: #111927;
+        color: white;
+        text-align: center;
+        padding: 65px 20px;
+        border-radius: 18px;
+    }
+
+    .services-cta h2 {
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .services-cta p {
+        color: #cbd5e1;
+        margin-bottom: 25px;
+    }
+
+    .services-cta a {
+        display: inline-block;
+        background: #1d63ed;
+        color: white;
+        padding: 12px 28px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .services-cta a:hover {
+        background: #1552ce;
+    }
+
+    @media(max-width: 576px) {
+        .services-hero h1 {
+            font-size: 34px;
+        }
+
+        .services-heading h2 {
+            font-size: 27px;
+        }
+    }
+</style>
+
+<!-- HERO SECTION -->
+
+<section class="services-hero">
+
+    <div class="container">
+
+        <h1>Our Services</h1>
+
+        <p>
+            ConvoHub provides simple and convenient communication
+            services to help people connect, share information,
+            and stay in touch with each other.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- SERVICES SECTION -->
+
+<section class="services-section">
+
+    <div class="container">
+
+        <div class="services-heading">
+
+            <h2>What We Offer</h2>
+
+            <p>
+                Explore our communication services designed
+                to make your daily conversations easier.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- SERVICE 1 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        <i class="bi bi-chat-left-text-fill"></i>
+                    </div>
+
+                    <h4>Personal Messaging</h4>
+
+                    <p>
+                        Communicate privately with friends and family
+                        through convenient one-to-one conversations.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- SERVICE 2 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <h4>Group Communication</h4>
+
+                    <p>
+                        Bring people together in group conversations
+                        to share information and exchange ideas.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- SERVICE 3 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        <i class="bi bi-file-earmark-arrow-up-fill"></i>
+                    </div>
+
+                    <h4>File Sharing</h4>
+
+                    <p>
+                        Share useful files, documents, and images
+                        with other users through your conversations.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- SERVICE 4 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        <i class="bi bi-person-badge-fill"></i>
+                    </div>
+
+                    <h4>Account Management</h4>
+
+                    <p>
+                        Manage your personal account and update
+                        your profile information conveniently.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- SERVICE 5 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        <i class="bi bi-bell-fill"></i>
+                    </div>
+
+                    <h4>Message Notifications</h4>
+
+                    <p>
+                        Keep track of important communication
+                        updates and new message notifications.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- SERVICE 6 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        <i class="bi bi-headset"></i>
+                    </div>
+
+                    <h4>User Support</h4>
+
+                    <p>
+                        Get assistance with account-related questions
+                        and other platform-related issues.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HOW OUR SERVICE WORKS -->
+
+<section class="service-process">
+
+    <div class="container">
+
+        <div class="services-heading">
+
+            <h2>How Our Service Works</h2>
+
+            <p>
+                Get started with ConvoHub in a few simple steps.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="process-card">
+
+                    <div class="process-number">01</div>
+
+                    <h5>Create Your Account</h5>
+
+                    <p>
+                        Set up your account to start using
+                        the ConvoHub platform.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="process-card">
+
+                    <div class="process-number">02</div>
+
+                    <h5>Find Your Contacts</h5>
+
+                    <p>
+                        Connect with people you know
+                        and start building conversations.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="process-card">
+
+                    <div class="process-number">03</div>
+
+                    <h5>Start Communicating</h5>
+
+                    <p>
+                        Send messages and enjoy
+                        staying connected with others.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="services-cta">
+
+            <h2>Let's Stay Connected</h2>
+
+            <p>
+                Make communication easier with ConvoHub.
+                Connect and share with the people who matter.
+            </p>
+
+            <a href="#">
+                Get Started
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock content %}
